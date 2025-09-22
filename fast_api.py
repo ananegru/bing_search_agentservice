@@ -2,7 +2,7 @@ import os
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
+from azure.identity import DefaultAzureCredential,  AzureCliCredential
 from azure.ai.agents.models import BingGroundingTool
 from dotenv import load_dotenv
 
@@ -25,10 +25,10 @@ class Answer(BaseModel):
 
 class BingAgent:
     def __init__(self):
-        self.project_endpoint = os.environ["PROJECT_ENDPOINT"]
-        self.bing_connection_id = os.environ["BING_CONNECTION_NAME"]
-        self.model_name = os.environ.get("MODEL_DEPLOYMENT_NAME", "gpt-4.1-nano")
-        self.credential = DefaultAzureCredential()
+        self.project_endpoint = os.getenv("PROJECT_ENDPOINT")
+        self.bing_connection_id = os.getenv("BING_CONNECTION_NAME")
+        self.model_name = os.getenv("MODEL_DEPLOYMENT_NAME")
+        self.credential =  AzureCliCredential()
     
     def ask_question(self, question: str):
         with AIProjectClient(endpoint=self.project_endpoint, credential=self.credential) as client:
@@ -40,14 +40,14 @@ class BingAgent:
                 name="api-bing-agent",
                 instructions="""You are a helpful agent that uses Bing search to find current information.
 
-IMPORTANT: Always include your sources in this exact format:
-- Cite sources as: According to [Source Title] (URL), [information]...
-- At the end, list all sources as:
-Sources:
-1. [Source Title] - [URL]
-2. [Source Title] - [URL]
+                IMPORTANT: Always include your sources in this exact format:
+                - Cite sources as: According to [Source Title] (URL), [information]...
+                - At the end, list all sources as:
+                Sources:
+                1. [Source Title] - [URL]
+                2. [Source Title] - [URL]
 
-Make sure URLs are clearly visible and clickable.""",
+                Make sure URLs are clearly visible and clickable.""",
                 tools=bing_tool.definitions
             )
             

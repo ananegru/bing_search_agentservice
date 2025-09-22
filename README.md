@@ -29,10 +29,25 @@ This repository provides a simple, production-ready template for building an AI 
    git clone <this-repo-url>
    cd <repo-folder>
    ```
-2. **Install dependencies**
-   Install the required Python packages for Azure AI Foundry, FastAPI, and dotenv using your preferred method (e.g., pip install azure-ai-projects fastapi python-dotenv uvicorn azure-identity azure-ai-agents).
-3. **Configure environment variables**
-   Create a `.env` file in the project root with the following:
+2. **Set up a virtual environment**
+   
+   Windows (PowerShell):
+   ```powershell
+   # Create a virtual environment
+   python -m venv venv
+   
+   # Activate the virtual environment
+   .\venv\Scripts\Activate.ps1
+   ```
+
+3. **Install dependencies**
+   ```sh
+   # Install required packages from requirements.txt
+   pip install -r requirements.txt
+   ```
+
+4. **Configure environment variables**
+   Create a `.env` file in the project root by copying the `.env.sample` file with the following env variables:
    ```env
    PROJECT_ENDPOINT=<your-foundry-project-endpoint>
    BING_CONNECTION_NAME=<your-bing-connection-resource-id>
@@ -40,7 +55,7 @@ This repository provides a simple, production-ready template for building an AI 
    ```
 4. **Run the FastAPI web server**
    ```sh
-   python web_ui.py
+   python fast_api.py
    ```
    - Open your browser to [http://localhost:8000/docs](http://localhost:8000/docs) for interactive API docs
 
